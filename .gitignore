@@ -1,0 +1,29 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- Env / secrets ---
+.env
+.env.local
+*.key
+*.pem
+
+# --- Runtime state & logs (machine-specific, regenerated) ---
+agent/logs/
+agent/state/*.json
+
+# --- Heavy brain artifacts: NEVER commit to git (transfer out-of-band / release assets) ---
+artifacts/
+*.snapshot
+*.tar
+*.tar.gz
+*.zip
+*.gguf
+*.bin
+
+# --- Windows / Google Drive noise ---
+desktop.ini
+Thumbs.db
