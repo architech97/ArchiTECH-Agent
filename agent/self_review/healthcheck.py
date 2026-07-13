@@ -117,7 +117,9 @@ def check_embed_and_rag():
 
 def check_runner():
     try:
-        _get(f"{RUNNER}/health", timeout=6)
+        # 20s, not 6: /health probes optional down services (voice/notebooklm/revit)
+        # server-side, so it can take ~12-15s to answer — 6s false-flagged the runner as down.
+        _get(f"{RUNNER}/health", timeout=20)
         add("Command Center runner", True, False, "/health OK")
     except Exception as ex:
         add("Command Center runner", False, False, f"down ({type(ex).__name__}) — optional, only if you run the Command Center")
