@@ -79,10 +79,11 @@ sed "s|^FROM .*|FROM ${ARCHITECH_DEV_BASE}|" \
 ollama create "$ARCHITECH_MODEL" -f "$STATE_HOME/Modelfile.dev"
 
 # --- 5. Stop the temporary Ollama so start.sh owns the live services -----------------
+model_count="$(ollama list 2>/dev/null | tail -n +2 | grep -c . || true)"
 if [ -n "$_started_ollama" ]; then
   log "stopping temporary ollama serve (pid $_started_ollama)"
   kill "$_started_ollama" 2>/dev/null || true
   wait "$_started_ollama" 2>/dev/null || true
 fi
 
-log "install complete — models: $(ollama list 2>/dev/null | tail -n +2 | wc -l) present"
+log "install complete — models present: ${model_count:-unknown} (expect 3: nomic-embed-text, ${ARCHITECH_DEV_BASE}, ${ARCHITECH_MODEL})"
