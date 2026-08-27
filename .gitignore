@@ -27,3 +27,6 @@ artifacts/
 # --- Windows / Google Drive noise ---
 desktop.ini
 Thumbs.db
+
+# --- Local dev services (Cloud Agent env: qdrant working-dir marker) ---
+.qdrant-initialized

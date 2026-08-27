@@ -1,0 +1,9 @@
+{
+  "name": "ArchiTECH Agent (core: ask + review)",
+  "install": "bash .cursor/install.sh",
+  "start": "bash .cursor/start.sh",
+  "ports": [
+    { "name": "ollama", "port": 11434 },
+    { "name": "qdrant", "port": 6335 }
+  ]
+}
